@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+    ports:
+      - "3000:3000"
+    networks:
+      - fleet-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    networks:
+      - fleet-net
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  fleet-net:
+    driver: bridge

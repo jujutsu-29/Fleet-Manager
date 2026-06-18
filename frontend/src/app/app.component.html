@@ -1,0 +1,46 @@
+<div class="dashboard-container">
+  <header>
+    <h1>Anti-Gravity Fleet Manager</h1>
+  </header>
+
+  <main>
+    <section class="form-section glass-panel">
+      <h2>Deploy New Vehicle</h2>
+      <form (ngSubmit)="addVehicle()">
+        <input type="text" [(ngModel)]="newVehicle.name" name="name" placeholder="Vessel Name" required />
+        <select [(ngModel)]="newVehicle.status" name="status">
+          <option value="Active">Active</option>
+          <option value="Maintenance">Maintenance</option>
+          <option value="Docked">Docked</option>
+        </select>
+        <input type="number" [(ngModel)]="newVehicle.altitude" name="altitude" placeholder="Altitude" />
+        <input type="number" [(ngModel)]="newVehicle.propulsionLevel" name="propulsionLevel" placeholder="Propulsion Level" />
+        <button type="submit">Initialize Sequence</button>
+      </form>
+    </section>
+
+    <section class="grid-section glass-panel">
+      <h2>Active Fleet Roster</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Altitude (m)</th>
+            <th>Propulsion (%)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of vehicles">
+            <td>{{ v.name }}</td>
+            <td><span class="status-badge" [ngClass]="v.status.toLowerCase()">{{ v.status }}</span></td>
+            <td>{{ v.altitude }}</td>
+            <td>{{ v.propulsionLevel }}</td>
+            <td><button class="danger" (click)="v.id && deleteVehicle(v.id)">Decommission</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
